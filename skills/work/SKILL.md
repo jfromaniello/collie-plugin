@@ -1,13 +1,13 @@
 ---
 name: work
-description: Work this repo's ready collie tasks one after another (claim, work, report) until none is left. Use when the person asks to work collie tasks, or as the instructions of a scheduled task.
+description: Work this repo's ready poimo tasks one after another (claim, work, report) until none is left. Use when the person asks to work poimo tasks, or as the instructions of a scheduled task.
 disable-model-invocation: true
 argument-hint: "[goal number]"
 ---
 
-# Work collie tasks for this repo
+# Work poimo tasks for this repo
 
-Use the collie MCP server. Write everything people read in collie (progress messages, handoff notes, decisions,
+Use the poimo MCP server. Write everything people read in poimo (progress messages, handoff notes, decisions,
 memory) in the project's language, `project.language` from `get_overview`. Code, commits and PRs follow the repo's
 conventions.
 
@@ -17,7 +17,7 @@ conventions.
 2. `list_ready_tasks` for that codebase (and `goal_id` if an argument was given: $ARGUMENTS). If there are none, say so
    in one line and stop.
 3. `claim_task` on the first one (agent "Claude Code", your model, your location, and the branch you will use:
-   `collie/<task_id>-<short-description>`; collie needs it so later tasks can stack on it). Keep the `lease_token`. Read
+   `collie/<task_id>-<short-description>`; poimo needs it so later tasks can stack on it). Keep the `lease_token`. Read
    `previous_attempts`, the memory, the checks, `start_from` and `runner_rules` before touching anything, and follow
    `runner_rules` while you work the task.
 4. `git fetch`, then create your branch from `origin/<start_from.branch>`: the default branch, or the branch of the task

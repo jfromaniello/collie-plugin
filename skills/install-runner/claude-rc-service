@@ -1,6 +1,6 @@
 #!/bin/bash -l
-# Keeps a `claude remote-control` server alive for one repo inside a tmux session, so the collie runner (a Claude
-# Code scheduled task bound to this machine's environment) can start sessions here. Installed by the collie plugin's
+# Keeps a `claude remote-control` server alive for one repo inside a tmux session, so the poimo runner (a Claude
+# Code scheduled task bound to this machine's environment) can start sessions here. Installed by the poimo plugin's
 # install-runner skill and run by launchd (macOS) or systemd --user (Linux), which restart it when it exits.
 #
 # Usage: claude-rc-service <name> <repo-dir>
@@ -10,9 +10,9 @@
 #
 # Every fresh `claude rc` registers a new environment id, and scheduled tasks bound to the old one fail with
 # ENVIRONMENT_UNAVAILABLE. When the id changes, a headless `claude -p` re-points them (RemoteTrigger tool) to the new
-# one. The trigger id and token collie holds belong to the scheduled task, so collie needs no change.
+# one. The trigger id and token poimo holds belong to the scheduled task, so poimo needs no change.
 # Logs: ~/.local/state/claude-rc/<name>.out.log (the pane) and the service log.
-# Optional per-runner variables: ~/.config/collie/<name>.env (see below), never sent to collie.
+# Optional per-runner variables: ~/.config/collie/<name>.env (see below), never sent to poimo.
 
 set -u
 name=$1
@@ -76,7 +76,7 @@ Then a last line, exactly REPOINT_OK if every task that needed it was updated (H
     notify "New environment $new; scheduled tasks re-pointed."
   else
     log "re-point failed"
-    notify "New environment $new; could not re-point the scheduled tasks. Run /collie:install-runner or update them by hand."
+    notify "New environment $new; could not re-point the scheduled tasks. Run /poimo:install-runner or update them by hand."
     return 1
   fi
 }
@@ -88,7 +88,7 @@ check_login() {
   [[ -f $stamp && -z $(find "$stamp" -mmin +60) ]] && return
   touch "$stamp"
   log "not logged in"
-  notify "claude is not logged in: run claude auth login. The collie runner will not start sessions."
+  notify "claude is not logged in: run claude auth login. The poimo runner will not start sessions."
 }
 
 # Keep the machine awake while the bridge is up (macOS: -s applies on AC power only).
@@ -100,7 +100,7 @@ if ! tmux has-session -t "$name" 2>/dev/null; then
   log "starting in $dir"
   # A runner's own variables (a QA runner's QA_APP_URL, QA_USERNAME, QA_PASSWORD) live in an optional env file on
   # this machine, sourced inside the tmux session so claude rc and every session it spawns inherit them. They never go
-  # to collie. The file may read secrets from the keychain: QA_PASSWORD="$(security find-generic-password ... -w)".
+  # to poimo. The file may read secrets from the keychain: QA_PASSWORD="$(security find-generic-password ... -w)".
   runner_env="$HOME/.config/collie/$name.env"
   tmux new-session -d -s "$name" -c "$dir" \
     "if [ -f '$runner_env' ]; then set -a; . '$runner_env'; set +a; fi; claude rc --spawn worktree; echo \"\$(date '+%F %T') claude rc exited with \$?\" >> '$out_log'"
@@ -129,7 +129,7 @@ if [[ -n ${env_id:-} ]]; then
   fi
 fi
 
-# While the tasks still point at the old environment, collie cannot start sessions here; retry the re-point every
+# While the tasks still point at the old environment, poimo cannot start sessions here; retry the re-point every
 # 10 minutes instead of waiting for the next restart, which can be days away.
 retry_ticks=0
 while tmux has-session -t "$name" 2>/dev/null; do
