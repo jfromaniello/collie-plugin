@@ -1,9 +1,9 @@
 {
-  "name": "collie",
-  "version": "0.5.8",
-  "description": "Work collie tasks from Claude Code and connect a repo as a collie runner on your machine.",
+  "name": "poimo",
+  "version": "0.6.0",
+  "description": "Work poimo tasks from Claude Code and connect a repo as a poimo runner on your machine.",
   "author": { "name": "José F. Romaniello", "url": "https://github.com/jfromaniello" },
-  "homepage": "https://collies.sh",
+  "homepage": "https://poimo.ai",
   "repository": "https://github.com/jfromaniello/collie-plugin",
-  "keywords": ["collie", "runner", "scheduled-tasks", "remote-control"]
+  "keywords": ["poimo", "runner", "scheduled-tasks", "remote-control"]
 }

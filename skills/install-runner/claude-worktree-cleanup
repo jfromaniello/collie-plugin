@@ -1,13 +1,13 @@
 #!/bin/bash
-# Cleans up after the collie runner's sessions in one repo. Installed by the collie plugin's install-runner skill and
+# Cleans up after the poimo runner's sessions in one repo. Installed by the poimo plugin's install-runner skill and
 # run every hour by launchd (macOS) or a systemd --user timer (Linux).
 #
 # Usage: claude-worktree-cleanup [--dry-run] <repo-dir> [prompt-prefix ...]
 #
 # `claude rc --spawn worktree` never ends a session on its own and never removes its worktree, so every run leaves a
 # live process and a checkout in <repo-dir>/.claude/worktrees/bridge-cse_<id>. For each of those worktrees:
-#   1. Runner sessions are those whose first prompt starts with one of the prefixes (default: the collie worker
-#      prompt). A live session someone opened by hand through the same bridge is never touched.
+#   1. Runner sessions are those whose first prompt starts with one of the prefixes (default: the poimo worker
+#      prompt and the older collie one). A live session someone opened by hand through the same bridge is never touched.
 #   2. Skip it if it is still active: a live runner session whose transcript changed in the last $IDLE_HOURS hours
 #      (default 2); a runner session whose process is gone (archived from Claude, or crashed) only for its first 10
 #      minutes; a session opened by hand whose process is gone, for $MANUAL_IDLE_HOURS hours (default 24), in case it
@@ -32,7 +32,7 @@ if [[ $# -lt 1 ]]; then
 fi
 main=${1%/}; shift
 # (Not an empty array plus a default: macOS ships bash 3.2, where an empty array trips set -u.)
-if [[ $# -eq 0 ]]; then prefixes=("You are collie's worker for this repo."); else prefixes=("$@"); fi
+if [[ $# -eq 0 ]]; then prefixes=("You are poimo's worker for this repo." "You are collie's worker for this repo."); else prefixes=("$@"); fi
 idle_hours=${IDLE_HOURS:-2}
 manual_idle_hours=${MANUAL_IDLE_HOURS:-24}
 gone_grace_s=600
