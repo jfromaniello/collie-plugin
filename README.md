@@ -10,6 +10,9 @@ connects Claude Code to it:
   scheduled task poimo fires when the repo has work. It re-points the task when the machine's environment changes,
   and connects the task's API trigger to the repo's codebase in poimo. The only manual step is generating the
   trigger's token in claude.ai/code.
+- **`/poimo:goal [idea or goal number]`**: creates the goal, waits for the coordinator's plan, reviews it against the
+  code, requests changes until it is right and approves it. It stops and asks you when a decision is open, the risk is
+  high or the plan outgrows what you asked for. It never merges, closes goals or confirms criteria.
 - **`/poimo:work [goal]`**: works this repo's ready poimo tasks one after another until none is left.
 
 An agent that only polls poimo needs no runner: see [Polling instead of a runner](#polling-instead-of-a-runner).
