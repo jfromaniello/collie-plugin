@@ -1,7 +1,7 @@
 {
   "name": "poimo",
-  "version": "0.6.0",
-  "description": "Work poimo tasks from Claude Code and connect a repo as a poimo runner on your machine.",
+  "version": "0.7.0",
+  "description": "Take poimo goals to an approved plan, work poimo tasks from Claude Code, and connect a repo as a poimo runner on your machine.",
   "author": { "name": "José F. Romaniello", "url": "https://github.com/jfromaniello" },
   "homepage": "https://poimo.ai",
   "repository": "https://github.com/jfromaniello/collie-plugin",

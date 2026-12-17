@@ -6,7 +6,7 @@
     {
       "name": "poimo",
       "source": "./",
-      "description": "Work poimo tasks from Claude Code and connect a repo as a poimo runner on your machine."
+      "description": "Take poimo goals to an approved plan, work poimo tasks from Claude Code, and connect a repo as a poimo runner on your machine."
     }
   ]
 }
