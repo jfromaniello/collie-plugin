@@ -16,10 +16,11 @@ conventions.
    `repo_full_name` with `git remote get-url origin`. If it is not registered, say so and stop.
 2. `list_ready_tasks` for that codebase (and `goal_id` if an argument was given: $ARGUMENTS). If there are none, say so
    in one line and stop.
-3. `claim_task` on the first one (agent "Claude Code", your model, your location, and the branch you will use:
-   `collie/<task_id>-<short-description>`; poimo needs it so later tasks can stack on it). Keep the `lease_token`. Read
-   `previous_attempts`, the memory, the checks, `start_from` and `runner_rules` before touching anything, and follow
-   `runner_rules` while you work the task.
+3. `claim_task` on the first one (agent "Claude Code", your model, your location, and the branch you will use,
+   named by the repo's own convention (its CLAUDE.md, AGENTS.md or CONTRIBUTING.md, or the codebase's card), and only
+   when it has none `poimo/<task_id>-<short-description>`; poimo needs it so later tasks can stack on it). Keep the
+   `lease_token`. Read `previous_attempts`, the memory, the checks, `start_from` and `runner_rules` before touching
+   anything, and follow `runner_rules` while you work the task.
 4. `git fetch`, then create your branch from `origin/<start_from.branch>`: the default branch, or the branch of the task
    this one builds on while that task's PR is in review (a stacked PR; `start_from.note` says so). If the task came back
    because its base was merged, its description has the exact rebase steps: follow them on the existing branch instead.
