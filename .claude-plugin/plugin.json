@@ -1,6 +1,6 @@
 {
   "name": "poimo",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Take poimo goals to an approved plan, work poimo tasks from Claude Code, and connect a repo as a poimo runner on your machine.",
   "author": { "name": "José F. Romaniello", "url": "https://github.com/jfromaniello" },
   "homepage": "https://poimo.ai",
